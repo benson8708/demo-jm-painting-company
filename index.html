@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JM Painting Company | Santa Clara's Trusted Painters</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #e53935;
+      --primary-dark: #c62828;
+      --secondary: #212121;
+      --secondary-light: #333333;
+      --white: #ffffff;
+      --light: #f7f7f7;
+      --gray: #757575;
+      --text: #424242;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--secondary);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 68px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.35);
+    }
+    .nav-logo {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--white); font-size: 1.2rem; font-weight: 900;
+      letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo .jm { color: var(--primary); }
+    .nav-cta {
+      background: var(--primary); color: var(--white);
+      padding: 10px 22px; border-radius: 3px; font-weight: 700;
+      font-size: 0.88rem; text-decoration: none; transition: background 0.2s;
+      text-transform: uppercase; letter-spacing: 0.8px;
+    }
+    .nav-cta:hover { background: var(--primary-dark); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: var(--secondary);
+      display: flex; align-items: center;
+      padding: 100px 5% 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; right: 0; bottom: 0;
+      width: 42%;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 620px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(229,57,53,0.15); border: 1px solid rgba(229,57,53,0.4);
+      color: var(--primary); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 7px 16px; border-radius: 2px; margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+      color: var(--white); font-weight: 900;
+      line-height: 1.1; margin-bottom: 24px;
+    }
+    .hero h1 .highlight { color: var(--primary); }
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+      color: rgba(255,255,255,0.72); margin-bottom: 40px;
+      line-height: 1.75; max-width: 520px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--primary); color: var(--white);
+      padding: 16px 38px; font-size: 1rem; font-weight: 700;
+      border-radius: 3px; text-decoration: none;
+      box-shadow: 0 6px 24px rgba(229,57,53,0.4);
+      transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 2px solid rgba(255,255,255,0.3); color: var(--white);
+      padding: 15px 28px; font-size: 0.95rem; font-weight: 600;
+      border-radius: 3px; text-decoration: none; transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.07); }
+    .hero-badges {
+      display: flex; gap: 20px; flex-wrap: wrap; margin-top: 48px;
+    }
+    .hero-badge-item {
+      display: flex; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.65); font-size: 0.85rem;
+    }
+    .hero-badge-item::before { content: '✓'; color: var(--primary); font-weight: 700; font-size: 1rem; }
+
+    /* TICKER */
+    .ticker {
+      background: var(--primary); color: var(--white);
+      padding: 14px 5%; overflow: hidden;
+      display: flex; gap: 60px;
+      font-weight: 700; font-size: 0.88rem; letter-spacing: 1px; text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .ticker span { margin: 0 10px; }
+
+    /* SERVICES */
+    .services { background: var(--light); padding: clamp(60px, 8vw, 100px) 5%; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--primary); margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      color: var(--secondary); font-weight: 900; margin-bottom: 14px; line-height: 1.15;
+    }
+    .section-sub { color: var(--gray); font-size: 1rem; line-height: 1.7; max-width: 560px; }
+    .section-head { margin-bottom: 48px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--white); border-radius: 4px;
+      padding: 32px 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border-top: 4px solid transparent;
+      transition: all 0.25s; position: relative;
+    }
+    .service-card:hover { border-top-color: var(--primary); transform: translateY(-3px); box-shadow: 0 10px 32px rgba(0,0,0,0.1); }
+    .service-icon { font-size: 2.4rem; margin-bottom: 14px; }
+    .service-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem; color: var(--secondary); margin-bottom: 8px; font-weight: 800;
+    }
+    .service-card p { color: var(--gray); font-size: 0.88rem; line-height: 1.65; }
+
+    /* TRUST STRIP */
+    .trust-strip {
+      background: var(--secondary); padding: 48px 5%;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px; text-align: center;
+    }
+    .trust-item { color: var(--white); }
+    .trust-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.8rem; font-weight: 900; color: var(--primary); display: block;
+    }
+    .trust-label { font-size: 0.85rem; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ABOUT */
+    .about { background: var(--white); padding: clamp(60px, 8vw, 100px) 5%; }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(30px, 5vw, 70px); align-items: start;
+    }
+    .about-left {}
+    .usp-list { list-style: none; margin-top: 28px; }
+    .usp-item {
+      display: flex; gap: 16px; padding: 18px 0;
+      border-bottom: 1px solid #eeeeee;
+    }
+    .usp-item:last-child { border-bottom: none; }
+    .usp-marker {
+      width: 36px; height: 36px; background: var(--primary);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-weight: 900; font-size: 0.85rem; flex-shrink: 0;
+    }
+    .usp-body strong { display: block; color: var(--secondary); font-size: 0.95rem; margin-bottom: 4px; font-weight: 700; }
+    .usp-body span { color: var(--gray); font-size: 0.87rem; line-height: 1.6; }
+    .about-right {}
+    .review-card {
+      background: var(--light); border-radius: 4px; padding: 28px;
+      border-left: 4px solid var(--primary); margin-bottom: 20px;
+    }
+    .stars { color: #ffc107; font-size: 1.1rem; margin-bottom: 10px; }
+    .review-text { color: var(--text); font-size: 0.95rem; line-height: 1.7; margin-bottom: 12px; font-style: italic; }
+    .reviewer { font-size: 0.85rem; font-weight: 700; color: var(--secondary); }
+    .service-area-box {
+      background: var(--secondary); color: var(--white);
+      border-radius: 4px; padding: 28px; margin-top: 20px;
+    }
+    .service-area-box h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem; font-weight: 800; margin-bottom: 12px; color: var(--primary);
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .service-area-box p { font-size: 0.9rem; line-height: 1.7; opacity: 0.85; }
+
+    /* CONTACT */
+    .contact { background: var(--light); padding: clamp(60px, 8vw, 100px) 5%; }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(30px, 5vw, 70px); margin-top: 48px;
+    }
+    .contact-left h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.3rem; font-weight: 900; margin-bottom: 20px; color: var(--secondary);
+    }
+    .contact-row {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 0; border-bottom: 1px solid #e0e0e0;
+    }
+    .contact-row:last-child { border-bottom: none; }
+    .ci { font-size: 1.3rem; }
+    .contact-row strong { display: block; font-size: 0.75rem; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; }
+    .contact-row span { font-size: 1rem; font-weight: 700; color: var(--secondary); }
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      background: var(--white); border: 2px solid #e0e0e0;
+      color: var(--secondary); padding: 13px 16px; border-radius: 3px;
+      font-family: 'Inter', sans-serif; font-size: 0.93rem; width: 100%;
+      transition: border-color 0.2s;
+    }
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus { outline: none; border-color: var(--primary); }
+    .contact-form textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      background: var(--primary); color: var(--white);
+      border: none; padding: 15px; font-size: 0.95rem; font-weight: 700;
+      border-radius: 3px; cursor: pointer; transition: all 0.2s;
+      font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 0.8px;
+    }
+    .form-submit:hover { background: var(--primary-dark); }
+
+    /* FOOTER */
+    footer {
+      background: var(--secondary); color: rgba(255,255,255,0.55);
+      text-align: center; padding: 28px 5%;
+      font-size: 0.85rem; line-height: 1.9;
+    }
+    footer strong { color: rgba(255,255,255,0.9); }
+
+    @media (max-width: 768px) {
+      .hero::before { display: none; }
+      .about-inner, .contact-inner { grid-template-columns: 1fr; }
+      .form-row2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo"><span class="jm">JM</span>&nbsp;Painting Company</div>
+    <a href="#contact" class="nav-cta">Free Estimate</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Santa Clara, CA &nbsp;·&nbsp; Family-Owned Since 2004</div>
+      <h1>Santa Clara's <span class="highlight">Trusted Painters</span> for 20+ Years.<br>Quality Work. Fair Price. Guaranteed.</h1>
+      <p class="hero-sub">Family-owned and CSLB licensed. We've been transforming homes and businesses across Santa Clara and the Bay Area for over two decades. Honest estimates. Expert results. No surprises.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Call for a Free Estimate</a>
+        <a href="#services" class="btn-outline">View Services</a>
+      </div>
+      <div class="hero-badges">
+        <span class="hero-badge-item">CSLB Licensed</span>
+        <span class="hero-badge-item">20+ Years Family-Owned</span>
+        <span class="hero-badge-item">50-Mile Service Radius</span>
+        <span class="hero-badge-item">Free Estimates</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <span>✦ Interior Painting</span>
+    <span>✦ Exterior Painting</span>
+    <span>✦ Cabinet Painting</span>
+    <span>✦ Texture Painting</span>
+    <span>✦ Stain Painting</span>
+    <span>✦ Deck Painting</span>
+    <span>✦ CSLB Licensed</span>
+    <span>✦ Free Estimates</span>
+  </div>
+
+  <section class="services" id="services">
+    <div class="section-head">
+      <div class="section-label">Our Services</div>
+      <h2 class="section-title">Expert Painting for Every Surface</h2>
+      <p class="section-sub">From a fresh bedroom to a full commercial repaint, JM Painting brings 20+ years of expertise to every brush stroke.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>Interior Painting</h3>
+        <p>Precision interior work with clean lines, thorough prep, and finishes that transform any room.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏗️</div>
+        <h3>Exterior Painting</h3>
+        <p>Weather-resistant exterior coatings that protect and beautify your home or business year-round.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🗄️</div>
+        <h3>Cabinet Painting</h3>
+        <p>A kitchen transformation without the renovation price. Smooth, durable cabinet refinishing done right.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🖌️</div>
+        <h3>Texture Painting</h3>
+        <p>Add depth and character to walls with professional texture applications tailored to your vision.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪵</div>
+        <h3>Stain Painting</h3>
+        <p>Interior and exterior staining for wood surfaces that brings out natural grain and lasting color.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏡</div>
+        <h3>Deck Painting</h3>
+        <p>Revive and protect your deck with professional painting and coating designed for Bay Area climates.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="trust-item">
+      <span class="trust-num">20+</span>
+      <span class="trust-label">Years Family-Owned</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-num">50mi</span>
+      <span class="trust-label">Service Radius</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-num">100%</span>
+      <span class="trust-label">CSLB Licensed</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-num">FREE</span>
+      <span class="trust-label">Estimates Always</span>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="about-left">
+        <div class="section-label">Why JM Painting</div>
+        <h2 class="section-title">20 Years Building<br>Santa Clara's Trust</h2>
+        <p class="section-sub">We started JM Painting Company with one mission: deliver expert work at a fair price, every time. Two decades later, we're still family-owned, still CSLB licensed, and still earning our reputation one project at a time.</p>
+        <ul class="usp-list">
+          <li class="usp-item">
+            <div class="usp-marker">20</div>
+            <div class="usp-body">
+              <strong>20+ Years Family-Owned in Santa Clara</strong>
+              <span>Deep roots in the community, built on trust and word-of-mouth referrals</span>
+            </div>
+          </li>
+          <li class="usp-item">
+            <div class="usp-marker">✓</div>
+            <div class="usp-body">
+              <strong>CSLB Licensed &amp; Insured</strong>
+              <span>California State License Board certified. You're protected on every job</span>
+            </div>
+          </li>
+          <li class="usp-item">
+            <div class="usp-marker">📍</div>
+            <div class="usp-body">
+              <strong>50-Mile Service Radius</strong>
+              <span>Serving Santa Clara, San Jose, Sunnyvale, Mountain View, and surrounding Bay Area cities</span>
+            </div>
+          </li>
+          <li class="usp-item">
+            <div class="usp-marker">$0</div>
+            <div class="usp-body">
+              <strong>Free Estimates, Always</strong>
+              <span>No obligation, no pressure. Get a detailed quote before committing to anything</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="about-right">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"JM Painting completely transformed our home. The attention to detail was incredible and the team was professional from start to finish. I've already referred them to three neighbors."</p>
+          <div class="reviewer">— Maria L., Santa Clara Homeowner</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"We had our entire office repainted and the result was stunning. On time, on budget, and zero mess left behind. JM Painting is our go-to painter for everything."</p>
+          <div class="reviewer">— David K., Business Owner, San Jose</div>
+        </div>
+        <div class="service-area-box">
+          <h4>Service Area</h4>
+          <p>Santa Clara · San Jose · Sunnyvale · Mountain View · Cupertino · Milpitas · Campbell · Los Gatos · Saratoga and throughout the Bay Area within 50 miles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="section-head">
+      <div class="section-label">Free Estimate</div>
+      <h2 class="section-title">Call or Fill Out the Form</h2>
+      <p class="section-sub">We respond to all inquiries same business day. No obligation, no pressure — just an honest quote from an experienced team.</p>
+    </div>
+    <div class="contact-inner">
+      <div class="contact-left">
+        <h3>JM Painting Company</h3>
+        <div class="contact-row">
+          <span class="ci">📞</span>
+          <div><strong>Phone</strong><span>(408) 555-0190</span></div>
+        </div>
+        <div class="contact-row">
+          <span class="ci">📍</span>
+          <div><strong>Location</strong><span>Santa Clara, CA</span></div>
+        </div>
+        <div class="contact-row">
+          <span class="ci">🗺️</span>
+          <div><strong>Service Area</strong><span>50-mile radius from Santa Clara</span></div>
+        </div>
+        <div class="contact-row">
+          <span class="ci">🕐</span>
+          <div><strong>Hours</strong><span>Mon–Sat: 7:00 AM – 6:00 PM</span></div>
+        </div>
+        <div class="contact-row">
+          <span class="ci">📋</span>
+          <div><strong>License</strong><span>CSLB Licensed &amp; Insured</span></div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="return false;">
+        <div class="form-row2">
+          <input type="text" placeholder="Your Name" />
+          <input type="tel" placeholder="Phone Number" />
+        </div>
+        <input type="email" placeholder="Email Address" />
+        <input type="text" placeholder="City / Neighborhood" />
+        <select>
+          <option value="" disabled selected>Select a Service</option>
+          <option>Interior Painting</option>
+          <option>Exterior Painting</option>
+          <option>Cabinet Painting</option>
+          <option>Texture Painting</option>
+          <option>Stain Painting</option>
+          <option>Deck Painting</option>
+        </select>
+        <textarea placeholder="Describe your project (rooms, sq footage, timeline, etc.)..."></textarea>
+        <button type="submit" class="form-submit">Call for a Free Estimate →</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <strong>JM Painting Company</strong><br>
+    Santa Clara's Trusted Painters for 20+ Years &nbsp;|&nbsp; CSLB Licensed &amp; Insured<br>
+    Serving the Bay Area within 50 Miles of Santa Clara<br><br>
+    <span style="opacity:0.45;font-size:0.8rem;">© 2024 JM Painting Company. All rights reserved. This is a demo site.</span>
+  </footer>
+
+</body>
+</html>
